@@ -19,3 +19,12 @@ function setBalance(value) {
   const balanecElement = document.getElementById('balance');
   balanecElement.innerText = value;
 }
+
+// machine id > hide all> show id
+function showOnly(id) {
+  const addMoney = document.getElementById('add-money');
+  const cashout = document.getElementById('cashout');
+  console.log(` add money- ${addMoney} , cashout ${cashout}`);
+  // sobaike hide kore deo
+  addMoney.classList.add();
+}

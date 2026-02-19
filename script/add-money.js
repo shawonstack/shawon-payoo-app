@@ -14,8 +14,8 @@ document.getElementById('add-money-btn').addEventListener('click', function () {
 
   // step 3- get ammount
   const ammount = getValueFromInput('add-money-ammount');
-  const currentBalance = getBalance()
-  const newBalance = currentBalance Number(ammount);
+  const currentBalance = getBalance();
+  const newBalance = currentBalance + Number(ammount);
   // console.log(newBalance);
   const pin = getValueFromInput('add-money-pin');
   if (pin === '1213') {
