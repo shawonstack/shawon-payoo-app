@@ -6,18 +6,13 @@ document.getElementById('cashout-btn').addEventListener('click', function () {
   const cashoutNumber = getValueFromInput('cashout-number');
   if (cashoutNumber.length != 11) {
     alert('invalid number');
-    return;
   }
   // get the emmount
   const cashoutAmmount = getValueFromInput('cashout-ammount');
-
-  // get the current balance  validate, convert to number,
-  const balanecElement = document.getElementById('balance');
-  const balance = balanecElement.innerText;
-  console.log(balance);
+  const currentBalance = getBalance();
 
   // calculate the balance
-  const newBalance = Number(balance) - Number(cashoutAmmount);
+  const newBalance = currentBalance - Number(cashoutAmmount);
   console.log(newBalance);
 
   if (newBalance < 0) {
@@ -28,7 +23,7 @@ document.getElementById('cashout-btn').addEventListener('click', function () {
   const pin = getValueFromInput('cashout-pin');
   if (pin === '1213') {
     alert('cashout succesful');
-    balanecElement.innerText = newBalance;
+    setBalance(newBalance);
   } else {
     alert('invalid pin');
   }
